@@ -1,0 +1,48 @@
+name: CaptureBatch Release Evidence
+description: Capture your saved CaptureBatch pages from CI, compare them with the last run and link the release evidence pack.
+author: CaptureBatch
+branding:
+  icon: camera
+  color: yellow
+inputs:
+  hook-url:
+    description: Run hook URL of a CaptureBatch collection. Pass it from a secret, for example secrets.CAPTUREBATCH_HOOK_URL.
+    required: true
+  label:
+    description: Optional run label shown in CaptureBatch, for example "before release" or "after release". Up to 60 characters.
+    required: false
+    default: ""
+  wait:
+    description: Wait for the run to finish before the step completes.
+    required: false
+    default: "true"
+  timeout-minutes:
+    description: Maximum minutes to wait for the run to finish.
+    required: false
+    default: "20"
+  fail-on-change:
+    description: Fail the step when any page changed visually compared with the previous run.
+    required: false
+    default: "false"
+  comment-on-pr:
+    description: Post or update one pull request comment with the run results.
+    required: false
+    default: "false"
+  github-token:
+    description: Token used to post the pull request comment.
+    required: false
+    default: ${{ github.token }}
+outputs:
+  run-id:
+    description: CaptureBatch run ID.
+  status:
+    description: Last known run status (queued, running or completed).
+  changed:
+    description: Number of pages that changed compared with the previous run. Empty when the run did not finish.
+  run-url:
+    description: Link to the run in the CaptureBatch account app.
+  compare-url:
+    description: Link to the comparison and release evidence pack in the CaptureBatch account app, when available.
+runs:
+  using: node24
+  main: dist/index.js
