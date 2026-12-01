@@ -32,7 +32,7 @@ jobs:
   before:
     runs-on: ubuntu-latest
     steps:
-      - uses: capturebatch/release-evidence-action@v1
+      - uses: capturebatch/release-evidence-action@v1.0.1
         with:
           hook-url: ${{ secrets.CAPTUREBATCH_HOOK_URL }}
           label: before release
@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: capture
-        uses: capturebatch/release-evidence-action@v1
+        uses: capturebatch/release-evidence-action@v1.0.1
         with:
           hook-url: ${{ secrets.CAPTUREBATCH_HOOK_URL }}
           label: after release
@@ -71,7 +71,7 @@ jobs:
     if: github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: capturebatch/release-evidence-action@v1
+      - uses: capturebatch/release-evidence-action@v1.0.1
         with:
           hook-url: ${{ secrets.CAPTUREBATCH_HOOK_URL }}
           label: after ${{ github.event.deployment.environment }} deploy
@@ -84,7 +84,7 @@ permissions:
   pull-requests: write
 
 steps:
-  - uses: capturebatch/release-evidence-action@v1
+  - uses: capturebatch/release-evidence-action@v1.0.1
     with:
       hook-url: ${{ secrets.CAPTUREBATCH_HOOK_URL }}
       label: preview

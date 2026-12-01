@@ -86,7 +86,7 @@ function parseHookUrl(raw) {
   }
   if (url.protocol !== "https:")
     throw new ActionError('Input "hook-url" must start with https://.');
-  return raw.replace(/\/+$/, "");
+  return raw.replace(/\/+$/, "").replace(/\/runs$/, "");
 }
 function parseTimeout(raw) {
   if (raw === "")

@@ -107,7 +107,7 @@ function parseHookUrl(raw: string): string {
     throw new ActionError('Input "hook-url" is not a valid URL. Copy the Run hook URL from your collection in the CaptureBatch account app.');
   }
   if (url.protocol !== "https:") throw new ActionError('Input "hook-url" must start with https://.');
-  return raw.replace(/\/+$/, "");
+  return raw.replace(/\/+$/, "").replace(/\/runs$/, "");
 }
 
 function parseTimeout(raw: string): number {

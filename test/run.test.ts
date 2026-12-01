@@ -247,6 +247,13 @@ describe("masking", () => {
     expect(h.logs).toContain(`::add-mask::${HOOK}`);
     expect(h.calls[0].url).toBe(`${HOOK}/runs`);
   });
+
+  test("accepts the address as the app shows it, ending in /runs", async () => {
+    const h = harness({ "hook-url": `${HOOK}/runs` }, [started, completed]);
+    expect(await run(h.deps)).toBe(0);
+    expect(h.calls[0].url).toBe(`${HOOK}/runs`);
+    expect(h.calls[1].url).toBe(`${HOOK}/runs/r1`);
+  });
 });
 
 describe("pull request comment", () => {
